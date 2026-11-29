@@ -1,0 +1,282 @@
+
+# Django CRM – Customer Relationship Management
+
+A database-driven web application built with Python and Django that allows users to register, log in and manage customer records. The application supports creating, viewing, updating and deleting customer information, with MySQL used for persistent data storage.
+
+<br>
+
+## Overview
+
+The Django CRM application provides a centralized interface for managing customer information through a web-based system.
+
+Users can create an account, authenticate through the login system and access customer records through the dashboard. The application allows authenticated users to add new customer records, view individual customer details, update existing information and delete records.
+
+The backend is built with Django and uses its built-in authentication system and ORM to handle application logic and database operations.
+
+The application runs locally and uses MySQL to store customer information.
+
+<br>
+
+## Features
+
+- **User Authentication:** User registration and login is implemented using Django's built-in authentication system and session management.
+
+- **Customer Management (CRUD):** Add new customer records, view existing records, update customer information and delete records.
+
+- **MySQL Database Integration:** Store and manage customer information in a relational MySQL database.
+
+- **Django ORM:** Perform database operations through Django's Object-Relational Mapping system without writing raw SQL for routine record management.
+
+- **Form Validation:** Use Django forms and model forms to validate user registration and customer information before saving records.
+
+- **Admin Interface:** Access the Django administration panel to manage customer records.
+
+<br>
+
+## Application Demo
+
+The application runs locally and is not currently deployed. The following screenshots demonstrate its main features.
+
+### User Registration and Login
+
+New users can register by providing their account and personal information. Users can log in with their registered username and password to access the CRM dashboard.
+
+![User Authentication](demo/user-auth.gif)
+
+### Customer Dashboard
+
+Displays the customer records stored in the MySQL database, including names, contact information, addresses and record creation dates. Users can select a customer to view their complete record.
+
+![User Dashboard](demo/dashboard.gif)
+
+
+### Adding a Customer
+
+![Adding a Customer](demo/adding-customer.gif)
+
+### Updating a Customer
+
+![Updating a Customer](demo/updating-customer.gif)
+
+### Deleting a Customer
+
+![Deleting a Customer](demo/deleting-customer.gif)
+
+### Django's Administration Interface
+
+![Django Admin](demo/django-admin.gif)
+
+<br>
+
+## Technologies Used
+
+- Python for backend application logic and data processing.
+- Django for Web framework handling application routing, authentication, forms and database integration.
+- MySQL for the relational database storing customer records.
+- Django ORM to handle database queries and CRUD operations through Python models.
+- Django Authentication for user registration, login, logout, and authenticated sessions.
+- Bootstrap 5 for styling and responsive UI.
+- Jinja2 for dynamic HTML rendering and template inheritance.
+
+<br>
+
+## Main Files and Modules
+
+**`djangocrm/settings.py`**
+
+Contains the main Django project configuration and MySQL database connection settings.
+
+**`djangocrm/urls.py`**
+
+Defines the project's main URL configuration and routes.
+
+**`mydb.py`**
+
+Contains the MySQL database initialization script. It connects to the MySQL server and creates the `dcrm` database.
+
+**`website/models.py`**
+
+Defines the `Record` model, which represents customer records in the database.
+
+**`website/views.py`**
+
+Contains the main application logic. It handles user login, logout, registration, customer record retrieval and CRUD operations.
+
+**`website/forms.py`**
+
+Defines the registration form and customer record form using Django's built-in form classes and model forms.
+
+**`website/urls.py`**
+
+Maps application URLs to their corresponding views.
+
+**`website/admin.py`**
+
+Registers the customer Record model with Django's administration interface.
+
+**`website/templates/`**
+
+Contains the HTML templates used to render the application interface:
+
+- `base.html` : Base layout shared across application pages.
+- `navbar.html` : Navigation bar.
+- `home.html` : Login page and customer dashboard.
+- `register.html` : User registration form.
+- `record.html` : Individual customer details.
+- `add_record.html` : Form for creating customer records.
+- `update_record.html` : Form for updating existing customer records.
+
+<br>
+
+## Database Design
+
+The application uses MySQL as its relational database management system. The primary application model is `Record`, which stores customer information:
+
+
+| Column | Description |
+|---|---|
+| `id` | Primary key generated by Django |
+| `created_at` | Date and time the record was created |
+| `first_name` | Customer's first name |
+| `last_name` | Customer's last name |
+| `email` | Customer's email address |
+| `phone` | Customer's phone number |
+| `address` | Customer's street address |
+| `city` | Customer's city |
+| `state` | Customer's state |
+| `zipcode` | Customer's ZIP code |
+
+<br>
+
+## How the Application Works
+
+The application follows a standard request-and-response workflow:
+
+1. A user registers an account or logs in using existing credentials. Django authenticates the submitted credentials and manages the user's session.
+2. Authenticated users access the customer dashboard.
+3. Django retrieves customer records from the MySQL database through the ORM.
+4. When a user adds, updates or deletes a record, the corresponding Django view processes the request. Django forms validate submitted customer information before it is saved.
+5. The ORM executes the required database operations.
+6. The updated information is rendered through Django templates and displayed in the browser.
+
+<br>
+
+## Installation and Setup
+
+Follow these steps to run the application locally.
+
+### Prerequisites
+
+- Python 3.12 or later
+- MySQL Server
+- Git
+- A code editor such as Visual Studio Code
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/fathimadeenaz/django-crm.git
+```
+
+### 2. Navigate into the project directory and create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+### 3. Activate the virtual environment
+
+For Windows PowerShell:
+
+```powershell
+venv\Scripts\activate
+```
+
+For macOS/Linux:
+
+```bash
+source venv/bin/activate
+```
+
+### 4. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Configure environment variables
+
+Create a `.env` file in the project root directory and add your MySQL configurations:
+
+```env
+DB_SECRET_KEY=<your-secret-key>
+DB_USER=<your-mysql-username>
+DB_PASSWORD=<your-mysql-password>
+DB_HOST=localhost
+```
+
+Generate a secure Django secret key using:
+
+```bash
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
+
+### 6. Create the MySQL database
+
+With your MySQL server is running and virtual environment activated, execute:
+
+```bash
+python mydb.py
+```
+
+This script connects to the MySQL server using the credentials configured in `.env` and creates a database named `dcrm`.
+
+Run this step once when setting up the database. If the database already exists, you do not need to execute the initialization script again.
+
+### 7. Apply database migrations
+
+Run the following command to create the required database tables:
+
+```bash
+python manage.py migrate
+```
+
+### 8. Create an administrator account (optional)
+
+To access Django's built-in administration panel, create a superuser:
+
+```bash
+python manage.py createsuperuser
+```
+
+Follow the prompts to configure the administrator username and password.
+
+### 9. Run the application
+
+Start the Django development server:
+
+```bash
+python manage.py runserver
+```
+
+Open the URL in your browser to access the application:
+
+```text
+http://127.0.0.1:8000/
+```
+
+To access the Django administration panel:
+
+```text
+http://127.0.0.1:8000/admin/
+```
+
+<br>
+
+## Future Improvements
+
+Potential enhancements for future versions include:
+
+- Implement user-specific customer records with ownership and access controls.
+- Add customer search and filtering by name, email or other fields.
+- Introduce pagination for managing larger customer datasets.
